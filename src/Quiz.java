@@ -1,6 +1,8 @@
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Scanner;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 
 /**
@@ -8,6 +10,7 @@ import java.util.Scanner;
  */
 public class Quiz {
 
+    private static final Logger logger = LogManager.getLogger(Quiz.class);
     ArrayList<QuestionAnswerPair> questionAnswerPairList = new ArrayList<>();
 
     void setQuestions() {
@@ -21,8 +24,7 @@ public class Quiz {
             }
         }
         catch (Exception e){
-            System.out.println("Could not find file");
-            e.printStackTrace();
+            logger.error("Could not find file",e);
         }
 
     }

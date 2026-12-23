@@ -1,7 +1,11 @@
 import java.util.Arrays;
 import java.util.Scanner;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class ChoiceGivenToUser {
+
+    private static final Logger logger = LogManager.getLogger(ChoiceGivenToUser.class);
     void userChoice() {
         int choice;
         Scanner scanner = new Scanner(System.in);
@@ -10,7 +14,7 @@ public class ChoiceGivenToUser {
         if (choice == 1 || choice == 2) {
             handleFlow(choice);
         } else {
-            System.out.println("Did not enter valid option");
+            logger.warn("Did not enter valid option");
         }
     }
 
@@ -40,14 +44,14 @@ public class ChoiceGivenToUser {
         //geminiclient is sending prompt to ai
         final String apiKey = System.getenv("GEMINI_API_KEY");// api key to access gemini ai model
         if (apiKey == null) {
-            System.out.println("Gemini API Key not set");
+            logger.warn("Gemini API Key not set");
         } else {
             String promptResponse = "";
             GeminiClient geminiClient = new GeminiClient(apiKey);
             try {
                 promptResponse = geminiClient.sendPrompt(prompt); // stores the ai response to prompt
             } catch (Exception e) {
-                System.out.println("[ChoiceGivenToUser] exception:" + Arrays.toString(e.getStackTrace()));
+                logger.error("[ChoiceGivenToUser] exception:" + Arrays.toString(e.getStackTrace()));
             }
             ParseResponse parseResponse = new ParseResponse();
             ResponseStoredAfterParsing responseStoredAfterParsing = parseResponse.identifyTraitsAndUserDetails(promptResponse);
@@ -61,5 +65,7 @@ public class ChoiceGivenToUser {
     void viewingPastProfile(){
         PastProfileListViewer pastProfileViewer = new PastProfileListViewer();
         pastProfileViewer.pastProfileList();
+        ReadProfileFromDatabase readProfileFromDatabase = new ReadProfileFromDatabase();
+        readProfileFromDatabase.pastProfileList();
     }
 }
