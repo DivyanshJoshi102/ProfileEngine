@@ -8,8 +8,11 @@ import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.Scanner;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class ReadProfileFromDatabase {
+    private static final Logger logger = LogManager.getLogger(ReadProfileFromDatabase.class);
     HashMap<Integer, String> profileMap = new HashMap<>();
     private Connection connectionDB(){
         final String dbUrl = "jdbc:postgresql://localhost:5432/postgres";
@@ -25,8 +28,7 @@ public class ReadProfileFromDatabase {
             return connection;
         }
         catch (Exception e){
-            System.out.println("[ReadProfileFromDatabase]error while establishing connection with data base");
-            e.printStackTrace();
+            logger.error("[ReadProfileFromDatabase]error while establishing connection with data base",e);
         }
 
         return null;
@@ -35,7 +37,7 @@ public class ReadProfileFromDatabase {
     void pastProfileList(){
         Connection connection = connectionDB();
         if(connection == null){
-            System.out.println("[ReadProfileFromDatabase] connection is null/empty while trying to read data from database");
+            logger.error("[ReadProfileFromDatabase] connection is null/empty while trying to read data from database");
             return;
         }
         try{
@@ -71,12 +73,12 @@ public class ReadProfileFromDatabase {
                     serialNumber++;
                 }
 
-            System.out.println("\n[ReadProfileFromDatabase] successfully reading data from database");
+            logger.info("\n[ReadProfileFromDatabase] successfully reading data from database");
             selectSerialNumberOfProfileStoredInDb();
+            connection.close();
         }
         catch (Exception e){
-            System.out.println("[ReadProfileFromDatabase] error while reading data from database");
-            e.printStackTrace();
+            logger.error("[ReadProfileFromDatabase] error while reading data from database",e);
         }
     }
 
@@ -84,21 +86,10 @@ public class ReadProfileFromDatabase {
         int choice = inputSerialNumberOfProfile();
 
         if(profileMap.containsKey(choice)){
-            Connection connection = connectionDB();
-            if(connection == null){
-                System.out.println("[ReadProfileFromDatabase] connection is null/empty while trying to read data from database");
-                return;
-            }
-            try{
                 System.out.println(profileMap.get(choice));
-            }
-            catch (Exception e){
-                System.out.println("[ReadProfleFromDatabase] error while selecting serial number of profile");
-                e.printStackTrace();
-            }
         }
         else{
-            System.out.println("enter valid serial number");
+            logger.warn("enter valid serial number");
         }
     }
 

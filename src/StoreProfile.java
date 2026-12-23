@@ -4,8 +4,12 @@ import java.io.FileWriter;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class StoreProfile {
+
+    private static final Logger logger = LogManager.getLogger(StoreProfile.class);
 
     void profileStore(String geminiResponseOfPrompt){
         JSONObject profileJson = new JSONObject(geminiResponseOfPrompt);
@@ -20,8 +24,7 @@ public class StoreProfile {
             storeProfile.createNewFile();
         }
         catch (Exception e){
-            System.out.println("[StoreProfile] Error creating user's profile");
-            System.out.println(Arrays.toString(e.getStackTrace()));
+            logger.error("[StoreProfile] Error creating user's profile", e);
         }
 
         try{
@@ -30,8 +33,7 @@ public class StoreProfile {
             fileWriter.close();
         }
         catch (Exception e){
-            System.out.println("[StoreProfile] error writing in user's profile");
-            System.out.println(Arrays.toString(e.getStackTrace()));
+            logger.error("[StoreProfile] error writing in user's profile",e);
         }
 
     }
