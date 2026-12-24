@@ -2,8 +2,11 @@ import java.io.File;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Scanner;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class PastProfileListViewer {
+    private static final Logger logger = LogManager.getLogger(PastProfileListViewer.class);
     HashMap<Integer,String> profileMap = new HashMap<>();
 
      void pastProfileList(){
@@ -42,17 +45,17 @@ public class PastProfileListViewer {
                  }
              }
              catch(Exception e){
-                 System.out.println("[PastProfileListViewer] error: "+ Arrays.toString(e.getStackTrace()));
+                 logger.error("[PastProfileListViewer] error: "+ Arrays.toString(e.getStackTrace()));
              }
          }
          else{
-             System.out.println("Did not enter valid serial number");
+             logger.warn("Did not enter valid serial number");
          }
     }
 
     int inputProfileSerialNumber(){
          Scanner scanner = new Scanner(System.in);
-        System.out.println("Enter serial number of profile you want to view: ");
+        logger.info("Enter serial number of profile you want to view: ");
         return  scanner.nextInt();
     }
 }
