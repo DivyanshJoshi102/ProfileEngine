@@ -3,8 +3,12 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.Statement;
 import java.util.UUID;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class StoreProfileInDatabase {
+
+    private static final Logger logger = LogManager.getLogger(StoreProfileInDatabase.class);
 
     private Connection connectingDB(){
         final String dbUrl = "jdbc:postgresql://localhost:5432/postgres";
@@ -19,8 +23,7 @@ public class StoreProfileInDatabase {
             return connection;
         }
         catch(Exception e){
-            System.out.println("[StoreProfileInDatabase] error while making connection with database");
-            e.printStackTrace();
+            logger.error("[StoreProfileInDatabase] error while making connection with database",e);
         }
         return null;
     }
@@ -42,17 +45,17 @@ public class StoreProfileInDatabase {
 
         Connection connection = connectingDB();//established connection with db and java
         if(connection == null){
-            System.out.println("[StoreProfileInDatabase] Could not send data to database");
+            logger.error("[StoreProfileInDatabase] Could not send data to database");
             return;
         }
         try{
             Statement statement = connection.createStatement();// queries will be inserted to db using this. acts as a pipe
             statement.execute(sqlQuery);
-            System.out.println("data successfully inserted into database");
+            logger.info("data successfully inserted into database");
+            connection.close();
         }
         catch (Exception e){
-            System.out.println("[StoreProfileInDatabase] error while sending data to database");
-            e.printStackTrace();
+            logger.error("[StoreProfileInDatabase] error while sending data to database",e);
         }
     }
 }
